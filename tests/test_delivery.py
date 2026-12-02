@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import time
 from types import SimpleNamespace
 
 import httpx
@@ -21,7 +22,9 @@ from pozor.storage import connect, migrate
 
 
 class Clock:
-    now = 1793400000.0
+    def __init__(self):
+        # SQLite checks retention against wall time. Only the test advances this clock.
+        self.now: float = int(time.time())
 
     def __call__(self):
         return self.now

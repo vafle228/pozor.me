@@ -51,6 +51,12 @@ def test_reply_capture_preserves_scope_privacy_and_attribution(scope, damage):
         assert db.execute('SELECT count(*) FROM messages').fetchone()[0] == 0
 
 
+def test_expired_reply_cannot_supply_context(scope):
+    database, message = scope
+    message['reply_to_message']['date'] -= 31 * 86400
+    assert capture_reply_context(database, message, 42) is None
+
+
 def test_reply_capture_does_not_overwrite_newer_observation_or_recurse(scope):
     database, message = scope
     message['reply_to_message']['reply_to_message'] = {'text': 'unrelated ancestor'}
